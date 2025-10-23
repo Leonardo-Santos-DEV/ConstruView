@@ -45,7 +45,7 @@ export default class ProjectController {
     }
 
     try {
-      let imageUrl = process.env.DEFAULT_IMAGE ?? 'https://res.cloudinary.com/dfpdfsuv3/image/upload/v1749297418/vr6d7yslybmfi4ctrbxt.png';
+      let imageUrl = process.env.DEFAULT_IMAGE ?? 'https://i.ibb.co/GfgNvB0p/1.png';
       if (imageFile) {
         imageUrl = await uploadImageToCloudinary(imageFile.buffer);
       }

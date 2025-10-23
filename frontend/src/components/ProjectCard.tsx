@@ -3,8 +3,13 @@ import React, { useEffect, useRef, useState } from "react";
 import type { ProjectCardProps } from "@/interfaces/componentsInterfaces.ts";
 import { FiEdit, FiMoreVertical, FiTrash2 } from "react-icons/fi";
 
-export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick, onEdit, onDelete }) => {
-  const defaultImageUrl = 'https://res.cloudinary.com/dfpdfsuv3/image/upload/v1749297418/vr6d7yslybmfi4ctrbxt.png';
+export const ProjectCard: React.FC<ProjectCardProps> = ({
+  project,
+  onClick,
+  onEdit,
+  onDelete,
+}) => {
+  const defaultImageUrl = "https://i.ibb.co/GfgNvB0p/1.png";
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -32,8 +37,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick, onEd
 
   const handleMenuToggle = (e: React.MouseEvent) => {
     e.stopPropagation();
-    setIsMenuOpen(prev => !prev);
-  }
+    setIsMenuOpen((prev) => !prev);
+  };
 
   return (
     <div className="group relative text-center">
@@ -64,12 +69,18 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick, onEd
           <div className="absolute top-full right-0 mt-2 w-40 bg-sky-800 border border-sky-700 rounded-lg shadow-xl z-10 animate-fade-in">
             <ul className="py-1 text-sm text-sky-100">
               <li>
-                <button onClick={handleEditClick} className="w-full text-left px-4 py-2 flex items-center gap-3 hover:bg-sky-700">
+                <button
+                  onClick={handleEditClick}
+                  className="w-full text-left px-4 py-2 flex items-center gap-3 hover:bg-sky-700"
+                >
                   <FiEdit size={16} /> Edit
                 </button>
               </li>
               <li>
-                <button onClick={handleDeleteClick} className="w-full text-left px-4 py-2 flex items-center gap-3 text-red-400 hover:bg-sky-700">
+                <button
+                  onClick={handleDeleteClick}
+                  className="w-full text-left px-4 py-2 flex items-center gap-3 text-red-400 hover:bg-sky-700"
+                >
                   <FiTrash2 size={16} /> Delete
                 </button>
               </li>

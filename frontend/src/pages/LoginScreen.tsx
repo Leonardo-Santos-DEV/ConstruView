@@ -1,14 +1,14 @@
-import React, {useEffect, useState} from 'react';
-import {useNavigate} from 'react-router-dom';
-import {useAuth} from '@/context/AuthContext';
-import {PageWrapper} from '../components/PageWrapper';
-import {zodResolver} from "@hookform/resolvers/zod";
-import {z} from "zod";
-import logoImage from '@/assets/Logo.png';
-import {APP_ROUTES} from '@/helpers/constants';
-import type {APIError} from '@/interfaces/apiErrorsInterfaces.ts';
-import {useForm} from "react-hook-form";
-import {FullScreenLoader} from "@/components/FullScreenLoader.tsx";
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/context/AuthContext";
+import { PageWrapper } from "../components/PageWrapper";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import logoImage from "@/assets/Logo.png";
+import { APP_ROUTES } from "@/helpers/constants";
+import type { APIError } from "@/interfaces/apiErrorsInterfaces.ts";
+import { useForm } from "react-hook-form";
+import { FullScreenLoader } from "@/components/FullScreenLoader.tsx";
 
 const loginSchema = z.object({
   email: z.string().email("Please enter a valid email address."),
@@ -19,31 +19,39 @@ type LoginFormData = z.infer<typeof loginSchema>;
 
 export const LoginScreen: React.FC = () => {
   const navigate = useNavigate();
-  const {loginUser, isLoading: isAuthContextLoading, isAuthenticated} = useAuth();
+  const {
+    loginUser,
+    isLoading: isAuthContextLoading,
+    isAuthenticated,
+  } = useAuth();
   const [formSubmitError, setFormSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
 
-  const {register, handleSubmit, formState: {errors}} = useForm<LoginFormData>({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
   });
 
   useEffect(() => {
     setIsMounted(true);
     if (!isAuthContextLoading && isAuthenticated) {
-      navigate(APP_ROUTES.PROJECTS, {replace: true});
+      navigate(APP_ROUTES.PROJECTS, { replace: true });
     }
   }, [isAuthenticated, isAuthContextLoading, navigate]);
 
-  const handleFormSubmit = async ({email, password}: LoginFormData) => {
+  const handleFormSubmit = async ({ email, password }: LoginFormData) => {
     setIsSubmitting(true);
     setFormSubmitError(null);
     try {
-      await loginUser({email, password});
+      await loginUser({ email, password });
     } catch (err) {
       const apiError = err as APIError;
-      console.error('Login failed on screen:', apiError);
-      let errorMessage = apiError.message || 'Login failed. Please try again.';
+      console.error("Login failed on screen:", apiError);
+      let errorMessage = apiError.message || "Login failed. Please try again.";
       if (apiError.statusCode === 401) {
         errorMessage = "Invalid email or password.";
       }
@@ -54,7 +62,7 @@ export const LoginScreen: React.FC = () => {
   };
 
   if (isAuthContextLoading || (!isMounted && isAuthenticated)) {
-    return <FullScreenLoader/>;
+    return <FullScreenLoader />;
   }
 
   return (
@@ -64,17 +72,16 @@ export const LoginScreen: React.FC = () => {
     >
       <div
         className={`w-full max-w-sm mx-auto transition-opacity duration-700 ease-out ${
-          isMounted ? 'opacity-100' : 'opacity-0'
+          isMounted ? "opacity-100" : "opacity-0"
         }`}
       >
         <div className="flex flex-col items-center m-12">
-          <img src={logoImage} alt="ConstruView Logo" className="w-28 h-28" />
-          <h1 className="mt-5 text-4xl font-extrabold tracking-tighter">
-            <span className="text-cyan-400">Constru</span>
-            <span className="text-white">VIEW</span>
-          </h1>
+          <img src={logoImage} alt="ConstruView Logo" />
         </div>
-        <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-8 mt-10">
+        <form
+          onSubmit={handleSubmit(handleFormSubmit)}
+          className="space-y-8 mt-10"
+        >
           {formSubmitError && (
             <p className="text-sm text-red-400 text-center bg-red-900 bg-opacity-30 p-2 rounded-md">
               {formSubmitError}
@@ -91,7 +98,9 @@ export const LoginScreen: React.FC = () => {
               disabled={isSubmitting}
             />
             {errors.email && (
-              <p className="text-sm text-red-400 mt-1">{errors.email.message}</p>
+              <p className="text-sm text-red-400 mt-1">
+                {errors.email.message}
+              </p>
             )}
           </div>
           <div>
@@ -105,7 +114,9 @@ export const LoginScreen: React.FC = () => {
               disabled={isSubmitting}
             />
             {errors.password && (
-              <p className="text-sm text-red-400 mt-1">{errors.password.message}</p>
+              <p className="text-sm text-red-400 mt-1">
+                {errors.password.message}
+              </p>
             )}
           </div>
           <button
@@ -113,7 +124,7 @@ export const LoginScreen: React.FC = () => {
             className="w-full py-3 px-4 bg-gray-100 text-sky-800 font-semibold rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-sky-800 focus:ring-gray-400 transition-all duration-200 ease-in-out hover:bg-gray-200 hover:scale-[1.02] hover:brightness-95 active:scale-[0.98] active:brightness-90 disabled:opacity-75 disabled:cursor-not-allowed"
             disabled={isSubmitting || isAuthContextLoading}
           >
-            {isSubmitting ? 'Logging in...' : 'Log In'}
+            {isSubmitting ? "Logging in..." : "Log In"}
           </button>
         </form>
         <footer className="py-8 text-center text-sm text-white">
